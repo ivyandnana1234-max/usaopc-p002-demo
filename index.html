@@ -1,0 +1,639 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Weekly ICP Signal Report - Demo</title>
+  <style>
+    :root {
+      --ink: #17202a;
+      --muted: #5a6472;
+      --line: #d8dee8;
+      --soft: #f5f7fa;
+      --accent: #0f766e;
+      --accent-soft: #e2f4f1;
+      --warn: #7c2d12;
+      --warn-soft: #fff4ed;
+      --blue: #1d4ed8;
+      --blue-soft: #eaf1ff;
+      --page: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: #eef2f6;
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.48;
+    }
+
+    .page {
+      max-width: 1120px;
+      margin: 0 auto;
+      background: var(--page);
+      min-height: 100vh;
+      box-shadow: 0 18px 50px rgba(15, 23, 42, 0.12);
+    }
+
+    header {
+      padding: 48px 56px 28px;
+      border-bottom: 1px solid var(--line);
+      background:
+        linear-gradient(135deg, rgba(15, 118, 110, 0.12), rgba(29, 78, 216, 0.08)),
+        #ffffff;
+    }
+
+    main {
+      padding: 34px 56px 56px;
+    }
+
+    .kicker {
+      margin: 0 0 12px;
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 880px;
+      font-size: 42px;
+      line-height: 1.08;
+      letter-spacing: 0;
+    }
+
+    .subtitle {
+      margin: 18px 0 0;
+      max-width: 840px;
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 26px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 30px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 5px 10px;
+      background: #ffffff;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .pill strong {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    section {
+      margin-top: 34px;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 24px;
+      line-height: 1.18;
+      letter-spacing: 0;
+    }
+
+    h3 {
+      margin: 0 0 8px;
+      font-size: 17px;
+      line-height: 1.25;
+      letter-spacing: 0;
+    }
+
+    p {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .notice {
+      border: 1px solid #f7cda5;
+      border-radius: 8px;
+      padding: 14px 16px;
+      background: var(--warn-soft);
+      color: var(--warn);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .metric {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 16px;
+      background: var(--soft);
+      min-height: 110px;
+    }
+
+    .metric-value {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--ink);
+      font-size: 26px;
+      line-height: 1;
+      font-weight: 800;
+    }
+
+    .metric-label {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 16px;
+    }
+
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 18px;
+      background: #ffffff;
+    }
+
+    .panel.accent {
+      border-color: #a8d8d2;
+      background: var(--accent-soft);
+    }
+
+    ul {
+      margin: 8px 0 0;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    li {
+      margin: 5px 0;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #ffffff;
+    }
+
+    table {
+      width: 100%;
+      min-width: 1040px;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th {
+      padding: 11px 10px;
+      color: #ffffff;
+      background: #1f2937;
+      text-align: left;
+      vertical-align: top;
+      font-weight: 700;
+    }
+
+    td {
+      padding: 11px 10px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      vertical-align: top;
+    }
+
+    td:first-child,
+    th:first-child {
+      text-align: right;
+      width: 46px;
+    }
+
+    .company {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .tag {
+      display: inline-block;
+      margin: 2px 3px 2px 0;
+      border-radius: 7px;
+      padding: 3px 7px;
+      background: var(--blue-soft);
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .confidence {
+      display: inline-block;
+      border-radius: 7px;
+      padding: 4px 8px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .deliverable {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .deliverable div {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px;
+      background: var(--soft);
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .cta {
+      margin-top: 38px;
+      border: 1px solid #a8d8d2;
+      border-radius: 8px;
+      padding: 22px;
+      background: var(--accent-soft);
+    }
+
+    .cta p {
+      color: #23423f;
+    }
+
+    footer {
+      padding: 24px 56px 42px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    @media (max-width: 760px) {
+      header,
+      main,
+      footer {
+        padding-left: 22px;
+        padding-right: 22px;
+      }
+
+      h1 {
+        font-size: 32px;
+      }
+
+      .subtitle {
+        font-size: 16px;
+      }
+
+      .grid,
+      .split,
+      .deliverable {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+
+      .page {
+        max-width: none;
+        box-shadow: none;
+      }
+
+      header,
+      main,
+      footer {
+        padding-left: 30px;
+        padding-right: 30px;
+      }
+
+      section {
+        break-inside: avoid;
+      }
+
+      .table-wrap {
+        overflow: visible;
+      }
+
+      table {
+        min-width: 0;
+        font-size: 10px;
+      }
+
+      th,
+      td {
+        padding: 7px 6px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <p class="kicker">Public Demo - Weekly ICP Signal Report</p>
+      <h1>Evidence-backed prospect research for small automation teams</h1>
+      <p class="subtitle">
+        A sample report format for AI automation agencies, n8n/Make/Zapier builders,
+        and GTM automation teams that need better research before outbound.
+        Sample companies are anonymized for the public demo.
+      </p>
+      <div class="meta-row">
+        <span class="pill"><strong>Format:</strong>&nbsp;CSV/Notion-ready report</span>
+        <span class="pill"><strong>Scope:</strong>&nbsp;public evidence only</span>
+        <span class="pill"><strong>Prepared:</strong>&nbsp;2026-06-23</span>
+        <span class="pill"><strong>Demo:</strong>&nbsp;P002 validation asset</span>
+      </div>
+    </header>
+
+    <main>
+      <div class="notice">
+        This is not appointment setting, email blasting, private-data scraping, or a promise of booked meetings.
+        It is a reviewable prospect-signal shortlist before a founder or growth operator spends time on outbound.
+      </div>
+
+      <section>
+        <h2>What this report gives you</h2>
+        <p>
+          The report turns public market signals into reviewed prospect rows. Each row explains why a company,
+          source, or segment may be relevant now, what workflow signal was observed, and how to frame a first message.
+        </p>
+        <div class="grid">
+          <div class="metric">
+            <span class="metric-value">50-100</span>
+            <span class="metric-label">reviewed rows per weekly report</span>
+          </div>
+          <div class="metric">
+            <span class="metric-value">10</span>
+            <span class="metric-label">custom sample rows for a first async test</span>
+          </div>
+          <div class="metric">
+            <span class="metric-value">$99+</span>
+            <span class="metric-label">first paid report hypothesis after sample validation</span>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Example ICP for this demo</h2>
+        <div class="split">
+          <div class="panel">
+            <h3>Buyer</h3>
+            <p>Small AI automation agencies, n8n/Make/Zapier builders, and GTM automation firms.</p>
+            <h3>Use case</h3>
+            <p>Find companies, competitors, partners, and public market signals around workflow automation, CRM automation, lead follow-up, and outbound systems.</p>
+          </div>
+          <div class="panel accent">
+            <h3>Paid sprint can narrow this</h3>
+            <ul>
+              <li>Shopify brands with manual reporting pain</li>
+              <li>B2B SaaS teams hiring RevOps or automation roles</li>
+              <li>Agencies using HubSpot or Pipedrive but selling manual setup services</li>
+              <li>Service businesses showing CRM, lead follow-up, or appointment workflow signals</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Executive read</h2>
+        <p>
+          The strongest public signal in this sample is that small AI automation agencies are both sellers and buyers
+          of workflow automation. Many publicly position around AI agents, n8n/Make/Zapier workflows, CRM automation,
+          lead management, sales enablement, dashboard work, and data pipelines.
+        </p>
+        <p>
+          That makes them useful as buyer candidates, competitor benchmarks, partner candidates, and source pools
+          for offer language. The defensible wedge is not generic lead generation. It is weekly evidence-backed ICP
+          research with public trigger signals and suggested outreach angles.
+        </p>
+      </section>
+
+      <section>
+        <h2>Sample signal rows</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>Company / Source</th>
+                <th>Type</th>
+                <th>Public signal</th>
+                <th>Why it matters</th>
+                <th>Suggested angle</th>
+                <th>Confidence</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td><span class="company">Example Voice Automation Agency</span></td>
+                <td>Buyer candidate</td>
+                <td>Public profile mentions AI voice agents, WhatsApp automation, n8n workflows, and sales enablement.</td>
+                <td>Very close fit for agencies that need fresh prospect research around conversational automation and sales ops.</td>
+                <td>Weekly list of SMBs showing public signs of WhatsApp, lead follow-up, or CRM automation pain.</td>
+                <td><span class="confidence">High</span></td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td><span class="company">Example n8n Automation Studio</span></td>
+                <td>Buyer candidate</td>
+                <td>Builds custom AI agents, workflow automations, CRM automation, and self-hosted n8n-related solutions.</td>
+                <td>Technical buyer likely understands the value of structured public signals feeding automations.</td>
+                <td>Niche lead-signal list for CRM and n8n implementation offers.</td>
+                <td><span class="confidence">High</span></td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td><span class="company">Example Technical AI Workflow Firm</span></td>
+                <td>Buyer candidate</td>
+                <td>Public profile references AI agents, workflow automation, CRM automation, KPI dashboards, API development, and MCP builds.</td>
+                <td>Strong fit for a technical, signal-backed data product because the team already sells systems, not generic marketing.</td>
+                <td>MCP/automation-agency prospect signal report with source links and use-case tags.</td>
+                <td><span class="confidence">High</span></td>
+              </tr>
+              <tr>
+                <td>4</td>
+                <td><span class="company">Example Shopify Automation Partner</span></td>
+                <td>Buyer candidate</td>
+                <td>n8n Certified Partner focused on AI agent builds and workflow automation, including operations-heavy businesses and Shopify brands.</td>
+                <td>Overlaps with ecommerce operations and automation workflows; a narrow Shopify ops signal report could be relevant.</td>
+                <td>Shopify automation prospect signals: tech stack, growth activity, review pain, app usage clues.</td>
+                <td><span class="confidence">High</span></td>
+              </tr>
+              <tr>
+                <td>5</td>
+                <td><span class="company">Example Workflow Integration Shop</span></td>
+                <td>Buyer candidate</td>
+                <td>Works with n8n, Make, Zapier, CRM, email, invoicing, and data pipelines.</td>
+                <td>Public positioning is close to workflows that trigger data-cleanup and outbound-list needs.</td>
+                <td>Leads showing disconnected CRM/email/invoicing workflows and recent automation intent.</td>
+                <td><span class="confidence">High</span></td>
+              </tr>
+              <tr>
+                <td>6</td>
+                <td><span class="company">Example Lead Management AI Firm</span></td>
+                <td>Buyer candidate</td>
+                <td>Offers AI voice receptionists, chatbots, workflow automation, lead management, CRM solutions, and consulting.</td>
+                <td>Lead management is already in the offer, so better prospect research may feed sales and positioning.</td>
+                <td>Segmented prospect reports for businesses seeking lead capture or CRM automation.</td>
+                <td><span class="confidence">High</span></td>
+              </tr>
+              <tr>
+                <td>7</td>
+                <td><span class="company">Example Multi-ICP Automation Agency</span></td>
+                <td>Buyer candidate</td>
+                <td>Works across ecommerce, SaaS, HR, and professional services with workflow automation, AI adoption, and data integration.</td>
+                <td>Broad automation agencies can test several ICPs; data-backed lead reports reduce guessing.</td>
+                <td>Weekly split by ICP: SaaS, ecommerce, HR, professional services.</td>
+                <td><span class="confidence">High</span></td>
+              </tr>
+              <tr>
+                <td>8</td>
+                <td><span class="company">Example GTM Automation Agency</span></td>
+                <td>Buyer candidate</td>
+                <td>B2B go-to-market and digital marketing agency specializing in AI-driven automation for lead generation, outreach, and sales processes.</td>
+                <td>Direct GTM automation fit; likely understands why generic lists do not solve timing and personalization.</td>
+                <td>AI-driven lead-generation prospect report for one defined GTM campaign.</td>
+                <td><span class="confidence">High</span></td>
+              </tr>
+              <tr>
+                <td>9</td>
+                <td><span class="company">Example Tool-Specialized Automation Partner</span></td>
+                <td>Buyer or partner</td>
+                <td>Public profile references Zapier, Airtable, Make, n8n, Xano, Fillout, Jotform, Lindy, and Apify.</td>
+                <td>Tool-specialized agencies often need better ICP and trigger data for outbound or partner campaigns.</td>
+                <td>Partner-style signal monitoring for project-based business automation leads.</td>
+                <td><span class="confidence">High</span></td>
+              </tr>
+              <tr>
+                <td>10</td>
+                <td><span class="company">Example Revenue Operations AI Firm</span></td>
+                <td>Buyer candidate</td>
+                <td>B2B sales operations and AI automation agency helping growth companies turn CRM and sales tech stacks into revenue engines.</td>
+                <td>Strong fit for signal monitoring because the offer already connects sales ops, CRM, and revenue workflows.</td>
+                <td>Revenue-engine prospect signals for CRM and sales-ops automation campaigns.</td>
+                <td><span class="confidence">High</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <h2>Suggested weekly deliverable</h2>
+        <div class="deliverable">
+          <div>Company or source URL</div>
+          <div>Buyer role and workflow tag</div>
+          <div>Public signal and source-backed evidence</div>
+          <div>Why-now reasoning</div>
+          <div>Suggested first-message angle</div>
+          <div>Confidence score and notes on weak-fit rows</div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Example workflow tags</h2>
+        <p>
+          <span class="tag">crm_automation</span>
+          <span class="tag">lead_followup</span>
+          <span class="tag">n8n_workflow</span>
+          <span class="tag">make_zapier_workflow</span>
+          <span class="tag">ai_voice_agent</span>
+          <span class="tag">sales_enablement</span>
+          <span class="tag">dashboard_pipeline</span>
+          <span class="tag">ecommerce_ops</span>
+          <span class="tag">agency_partner</span>
+          <span class="tag">competitor_signal</span>
+        </p>
+      </section>
+
+      <section>
+        <h2>Pricing hypothesis for a small test</h2>
+        <div class="split">
+          <div class="panel">
+            <h3>Starter pricing</h3>
+            <ul>
+              <li>One-off sample report: $99-$199</li>
+              <li>Weekly report: $300-$800/month</li>
+              <li>Custom ICP research sprint: $500-$1,500</li>
+            </ul>
+          </div>
+          <div class="panel">
+            <h3>Buyer input needed</h3>
+            <ul>
+              <li>Target ICP, geography, and excluded industries</li>
+              <li>Offer being sold and must-have public signals</li>
+              <li>Examples of good-fit and bad-fit companies</li>
+              <li>Preferred delivery format: CSV, Notion, Airtable, or Google Sheets</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Boundaries</h2>
+        <div class="split">
+          <div class="panel">
+            <h3>This includes</h3>
+            <ul>
+              <li>Public evidence review</li>
+              <li>ICP fit reasoning</li>
+              <li>Trigger and workflow tagging</li>
+              <li>Short memo for weekly decisions</li>
+            </ul>
+          </div>
+          <div class="panel">
+            <h3>This does not include</h3>
+            <ul>
+              <li>Email sending or appointment setting</li>
+              <li>Guaranteed replies or meetings</li>
+              <li>Private data scraping</li>
+              <li>Bypassing platform limits</li>
+              <li>Regulated advice</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <div class="cta">
+        <h2>Smallest next step</h2>
+        <p>
+          Send one ICP, geography, and one example of a good-fit company. The first useful test is 10 custom sample
+          rows plus a short memo on which public signals look strongest. No call is required.
+        </p>
+      </div>
+    </main>
+
+    <footer>
+      Public demo for a weekly ICP signal report. Sample rows are anonymized and should be adapted before outreach.
+    </footer>
+  </div>
+</body>
+</html>
