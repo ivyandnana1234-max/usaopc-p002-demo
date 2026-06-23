@@ -62,5 +62,11 @@ main branch / root
 Expected URL:
 
 ```text
-https://<github-username>.github.io/usaopc-p002-demo/
+https://ivyandnana1234-max.github.io/usaopc-p002-demo/
+```
+
+## Published URL
+
+```text
+https://ivyandnana1234-max.github.io/usaopc-p002-demo/
 ```
